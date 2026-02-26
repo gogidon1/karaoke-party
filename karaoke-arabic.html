@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>קריוקי ערבי</title>
+<meta name="theme-color" content="#0d0a1a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="קריוקי ערבי">
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #f5c842;
+    --gold2: #e8a020;
+    --dark: #0d0a1a;
+    --dark2: #1a1530;
+    --dark3: #251e40;
+    --accent: #ff4d6d;
+    --text: #f0e6ff;
+    --muted: #8a7aaa;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'Heebo', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Animated background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse at 20% 20%, rgba(245,200,66,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 80%, rgba(255,77,109,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse at 50% 50%, rgba(100,60,180,0.1) 0%, transparent 70%);
+    z-index: 0;
+    animation: bgPulse 8s ease-in-out infinite alternate;
+  }
+
+  @keyframes bgPulse {
+    0% { opacity: 0.7; }
+    100% { opacity: 1.3; }
+  }
+
+  .stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .star {
+    position: absolute;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: twinkle var(--d, 3s) ease-in-out infinite alternate;
+  }
+
+  @keyframes twinkle {
+    from { opacity: 0.1; transform: scale(0.8); }
+    to { opacity: 0.9; transform: scale(1.2); }
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+
+  /* Header */
+  header {
+    text-align: center;
+    padding: 40px 0 30px;
+    position: relative;
+  }
+
+  .event-name {
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--gold), var(--gold2), #fff, var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -1px;
+    line-height: 1.1;
+    text-shadow: none;
+    margin-bottom: 8px;
+    animation: shimmer 3s linear infinite;
+    background-size: 200% auto;
+  }
+
+  @keyframes shimmer {
+    to { background-position: 200% center; }
+  }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 0.95rem;
+    font-weight: 300;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  .mic-icon {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 10px;
+    animation: micBounce 2s ease-in-out infinite;
+  }
+
+  @keyframes micBounce {
+    0%, 100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-8px) rotate(5deg); }
+  }
+
+  .pwa-btn {
+    background: linear-gradient(135deg, var(--dark3), var(--dark2));
+    border: 1px solid rgba(245,200,66,0.3);
+    color: var(--gold);
+    padding: 7px 16px;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Heebo', sans-serif;
+    transition: all 0.2s;
+  }
+  .pwa-btn:hover { background: rgba(245,200,66,0.1); transform: translateY(-1px); }
+  .qr-btn { border-color: rgba(255,255,255,0.2); color: var(--text); }
+  .qr-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* Edit event name */
+  .edit-name-btn {
+    background: none;
+    border: 1px solid rgba(245,200,66,0.3);
+    color: var(--gold);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: all 0.2s;
+    font-family: 'Heebo', sans-serif;
+  }
+  .edit-name-btn:hover { background: rgba(245,200,66,0.1); }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    gap: 8px;
+    margin: 30px 0 20px;
+    background: var(--dark2);
+    border-radius: 16px;
+    padding: 6px;
+  }
+
+  .tab {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--muted);
+    font-family: 'Heebo', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .tab.active {
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    color: var(--dark);
+  }
+
+  /* Panel */
+  .panel { display: none; }
+  .panel.active { display: block; animation: fadeIn 0.3s ease; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Add song form */
+  .add-form {
+    background: var(--dark2);
+    border: 1px solid rgba(245,200,66,0.15);
+    border-radius: 20px;
+    padding: 28px;
+    margin-bottom: 24px;
+  }
+
+  .add-form h2 {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  @media (max-width: 600px) {
+    .form-grid { grid-template-columns: 1fr; }
+  }
+
+  .input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .input-group label {
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+
+  .input-group input, .input-group textarea {
+    background: var(--dark3);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 12px 14px;
+    color: var(--text);
+    font-family: 'Heebo', sans-serif;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .input-group input:focus, .input-group textarea:focus {
+    border-color: var(--gold);
+  }
+
+  .input-group input::placeholder { color: var(--muted); }
+
+  .btn-add {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    border: none;
+    border-radius: 12px;
+    color: var(--dark);
+    font-family: 'Heebo', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .btn-add:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(245,200,66,0.3); }
+  .btn-add:active { transform: translateY(0); }
+
+  /* Queue */
+  .queue-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+
+  .queue-header h2 {
+    font-size: 1.1rem;
+    color: var(--gold);
+  }
+
+  .queue-count {
+    background: var(--accent);
+    color: white;
+    border-radius: 20px;
+    padding: 2px 10px;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  /* Song cards */
+  .song-card {
+    background: var(--dark2);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    padding: 18px 20px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transition: all 0.3s;
+    animation: slideIn 0.4s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .song-card::before {
+    content: '';
+    position: absolute;
+    right: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: linear-gradient(to bottom, var(--gold), var(--gold2));
+    border-radius: 0 16px 16px 0;
+  }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(-20px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .song-card:hover {
+    border-color: rgba(245,200,66,0.2);
+    transform: translateX(-4px);
+  }
+
+  .song-number {
+    min-width: 36px;
+    height: 36px;
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    color: var(--dark);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 0.85rem;
+  }
+
+  .song-card.playing .song-number {
+    animation: pulseRing 1s ease-in-out infinite;
+  }
+
+  @keyframes pulseRing {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(245,200,66,0.4); }
+    50% { box-shadow: 0 0 0 8px rgba(245,200,66,0); }
+  }
+
+  .song-info {
+    flex: 1;
+  }
+
+  .song-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 3px;
+  }
+
+  .song-singer {
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  .song-singer span {
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  .card-actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  .btn-yt {
+    background: #ff0000;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 700;
+    font-family: 'Heebo', sans-serif;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .btn-yt:hover { background: #cc0000; transform: scale(1.05); }
+
+  .btn-done {
+    background: rgba(255,255,255,0.05);
+    color: var(--muted);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    padding: 8px 10px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: all 0.2s;
+  }
+
+  .btn-done:hover { background: rgba(100,255,100,0.1); color: #6f6; border-color: #6f6; }
+
+  .btn-delete {
+    background: rgba(255,77,109,0.1);
+    color: var(--accent);
+    border: 1px solid rgba(255,77,109,0.2);
+    border-radius: 8px;
+    padding: 8px 10px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: all 0.2s;
+  }
+
+  .btn-delete:hover { background: rgba(255,77,109,0.2); }
+
+  /* Playing badge */
+  .playing-badge {
+    background: linear-gradient(135deg, #6f6, #0a0);
+    color: var(--dark);
+    font-size: 0.65rem;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 10px;
+    letter-spacing: 1px;
+    animation: badgePulse 1s ease-in-out infinite alternate;
+  }
+
+  @keyframes badgePulse {
+    from { opacity: 0.7; }
+    to { opacity: 1; }
+  }
+
+  /* Empty state */
+  .empty {
+    text-align: center;
+    padding: 50px 20px;
+    color: var(--muted);
+  }
+
+  .empty .empty-icon { font-size: 3rem; margin-bottom: 10px; opacity: 0.5; }
+
+  /* Admin panel */
+  .admin-panel {
+    background: var(--dark2);
+    border: 1px solid rgba(245,200,66,0.15);
+    border-radius: 20px;
+    padding: 24px;
+  }
+
+  .admin-panel h2 {
+    font-size: 1.1rem;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+
+  .admin-list .song-card {
+    background: var(--dark3);
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .stat-box {
+    background: var(--dark3);
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .filter-btn {
+    background: var(--dark3);
+    color: var(--muted);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 0.78rem;
+    font-family: 'Heebo', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .filter-btn:hover { border-color: var(--gold); color: var(--gold); }
+  .filter-btn.active { background: linear-gradient(135deg, var(--gold), var(--gold2)); color: var(--dark); border-color: transparent; font-weight: 700; }
+
+  .clear-btn {
+    background: rgba(255,77,109,0.1);
+    color: var(--accent);
+    border: 1px solid rgba(255,77,109,0.3);
+    border-radius: 10px;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-family: 'Heebo', sans-serif;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+  }
+
+  .clear-btn:hover { background: rgba(255,77,109,0.2); }
+
+  /* Modal */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.8);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .modal-overlay.show { display: flex; }
+
+  .modal {
+    background: var(--dark2);
+    border: 1px solid rgba(245,200,66,0.3);
+    border-radius: 20px;
+    padding: 30px;
+    width: 90%;
+    max-width: 400px;
+    animation: modalIn 0.3s ease;
+  }
+
+  @keyframes modalIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .modal h3 { color: var(--gold); margin-bottom: 16px; font-size: 1.2rem; }
+  .modal input {
+    width: 100%;
+    background: var(--dark3);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 12px 14px;
+    color: var(--text);
+    font-family: 'Heebo', sans-serif;
+    font-size: 1rem;
+    outline: none;
+    margin-bottom: 16px;
+  }
+  .modal input:focus { border-color: var(--gold); }
+  .modal-btns { display: flex; gap: 10px; }
+  .modal-btns button {
+    flex: 1;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    font-family: 'Heebo', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .modal-btns .btn-confirm { background: linear-gradient(135deg, var(--gold), var(--gold2)); color: var(--dark); }
+  .modal-btns .btn-cancel { background: var(--dark3); color: var(--muted); }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: linear-gradient(135deg, var(--gold), var(--gold2));
+    color: var(--dark);
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    z-index: 9999;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    pointer-events: none;
+  }
+
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* Ornament */
+  .ornament {
+    text-align: center;
+    color: var(--gold);
+    opacity: 0.3;
+    font-size: 1.5rem;
+    margin: 10px 0;
+    letter-spacing: 10px;
+  }
+</style>
+</head>
+<body>
+
+<!-- Stars background -->
+<div class="stars" id="stars"></div>
+
+<div class="container">
+  <header>
+    <span class="mic-icon">🎤</span>
+    <h1 class="event-name" id="eventName">קריוקי ערבי</h1>
+    <p class="subtitle" id="eventSubtitle">ערב קריוקי מיוחד</p>
+    <button class="edit-name-btn" onclick="openEditModal()">✏️ שנה שם אירוע</button>
+    <div style="display:flex; gap:8px; justify-content:center; margin-top:10px; flex-wrap:wrap;">
+      <button class="pwa-btn" id="installBtn" onclick="installPWA()" style="display:none;">📲 הוסף למסך הבית</button>
+      <button class="pwa-btn qr-btn" onclick="showQR()">📱 QR קוד לאירוע</button>
+    </div>
+  </header>
+
+  <div class="ornament">✦ ✦ ✦</div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('request', this)">🎵 בקש שיר</button>
+    <button class="tab" onclick="switchTab('queue', this)">📋 תור שירים</button>
+    <button class="tab" onclick="adminLogin(this)">🎛️ ניהול</button>
+  </div>
+
+  <!-- Request Tab -->
+  <div class="panel active" id="panel-request">
+    <div class="add-form">
+      <h2>🎶 בחר את השיר שלך</h2>
+      <div class="form-grid">
+        <div class="input-group">
+          <label>שם השיר</label>
+          <input type="text" id="songTitle" placeholder="לדוגמה: Habibi, Ya Leil..." dir="auto">
+        </div>
+        <div class="input-group">
+          <label>אמן / ביצוע</label>
+          <input type="text" id="songArtist" placeholder="לדוגמה: Fairuz, Amr Diab..." dir="auto">
+        </div>
+        <div class="input-group">
+          <label>שמך (מי שר)</label>
+          <input type="text" id="singerName" placeholder="השם שלך" dir="auto">
+        </div>
+        <div class="input-group">
+          <label>קישור YouTube (אופציונלי)</label>
+          <input type="url" id="ytLink" placeholder="https://youtube.com/watch?v=..." dir="ltr">
+        </div>
+        <div class="input-group" style="grid-column: 1 / -1;">
+          <label>🔍 חפש קריוקי ביוטיוב</label>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <input type="text" id="searchQuery" placeholder="הקלד שם שיר לחיפוש..." dir="auto" style="flex:1; min-width:150px;">
+            <a id="searchYtBtn" href="#" target="_blank" onclick="return openYouTubeSearch()" class="btn-yt" style="white-space:nowrap; text-decoration:none;">▶ חפש ביוטיוב</a>
+          </div>
+          <div style="display:flex; gap:6px; margin-top:8px; flex-wrap:wrap;">
+            <span style="font-size:0.75rem; color:var(--muted); align-self:center;">סינון:</span>
+            <button type="button" class="filter-btn active" onclick="setFilter('israeli', this)">🇮🇱 ישראלי</button>
+            <button type="button" class="filter-btn" onclick="setFilter('mizrahi', this)">🎶 מזרחי</button>
+            <button type="button" class="filter-btn" onclick="setFilter('international', this)">🌍 לועזי</button>
+          </div>
+        </div>
+      </div>
+      <button class="btn-add" onclick="addSong()">➕ הוסף לתור</button>
+    </div>
+
+    <!-- Current queue preview -->
+    <div class="queue-header">
+      <h2>⏳ ממתין לתור</h2>
+      <span class="queue-count" id="queueBadge">0</span>
+    </div>
+    <div id="queuePreview"></div>
+  </div>
+
+  <!-- Queue Tab -->
+  <div class="panel" id="panel-queue">
+    <div class="queue-header">
+      <h2>🎼 רשימת השירים המלאה</h2>
+      <span class="queue-count" id="queueBadge2">0</span>
+    </div>
+    <div id="fullQueue"></div>
+  </div>
+
+  <!-- Admin Tab -->
+  <div class="panel" id="panel-admin">
+    <div class="admin-panel">
+      <h2>🎛️ לוח בקרה - מנהל הערב</h2>
+
+      <div class="stats">
+        <div class="stat-box">
+          <div class="stat-num" id="statTotal">0</div>
+          <div class="stat-label">סה"כ בקשות</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="statDone">0</div>
+          <div class="stat-label">בוצעו</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="statPending">0</div>
+          <div class="stat-label">ממתינים</div>
+        </div>
+      </div>
+
+      <div class="queue-header">
+        <h2>📋 כל הבקשות</h2>
+        <button class="clear-btn" onclick="clearAll()">🗑️ נקה הכל</button>
+      </div>
+      <div id="adminList" class="admin-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Name Modal -->
+<div class="modal-overlay" id="editModal">
+  <div class="modal">
+    <h3>✏️ שנה שם האירוע</h3>
+    <input type="text" id="newEventName" placeholder="שם האירוע" dir="auto">
+    <input type="text" id="newEventSubtitle" placeholder="כיתוב משנה" dir="auto">
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="closeModal()">ביטול</button>
+      <button class="btn-confirm" onclick="saveEventName()">שמור</button>
+    </div>
+  </div>
+</div>
+
+<!-- QR Modal -->
+<div class="modal-overlay" id="qrModal">
+  <div class="modal" style="text-align:center;">
+    <h3>📱 QR קוד לאירוע</h3>
+    <p style="color:var(--muted); font-size:0.82rem; margin-bottom:16px;">אנשים יסרקו את הקוד ויגיעו ישירות לאפליקציה</p>
+    <div id="qrContainer" style="background:white; border-radius:12px; padding:16px; display:inline-block; margin-bottom:16px;">
+      <canvas id="qrCanvas"></canvas>
+    </div>
+    <p style="font-size:0.75rem; color:var(--muted); margin-bottom:16px;" id="qrUrlText"></p>
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="document.getElementById('qrModal').classList.remove('show')">סגור</button>
+      <button class="btn-confirm" onclick="downloadQR()">⬇️ שמור QR</button>
+    </div>
+  </div>
+</div>
+
+<!-- Password Modal -->
+<div class="modal-overlay" id="passwordModal">
+  <div class="modal">
+    <h3>🔒 כניסה לניהול</h3>
+    <p style="color:var(--muted); font-size:0.85rem; margin-bottom:16px;">הזן סיסמה כדי להיכנס ללוח הבקרה</p>
+    <div style="position:relative;">
+      <input type="password" id="adminPassInput" placeholder="סיסמה..." style="width:100%; padding-left:40px;" onkeydown="if(event.key==='Enter') checkAdminPass()">
+      <button onclick="togglePassVis()" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--muted);cursor:pointer;font-size:1rem;" id="eyeBtn">👁️</button>
+    </div>
+    <p style="color:var(--accent); font-size:0.8rem; margin:8px 0 16px; min-height:18px;" id="passError"></p>
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="document.getElementById('passwordModal').classList.remove('show')">ביטול</button>
+      <button class="btn-confirm" onclick="checkAdminPass()">כניסה 🔓</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  // ============================================
+  // 📲 PWA Install
+  // ============================================
+  let deferredPrompt = null;
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    document.getElementById('installBtn').style.display = 'inline-flex';
+  });
+
+  window.addEventListener('appinstalled', () => {
+    document.getElementById('installBtn').style.display = 'none';
+    showToast('✅ האפליקציה הותקנה בהצלחה!');
+  });
+
+  function installPWA() {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.then(choice => {
+        deferredPrompt = null;
+        if (choice.outcome === 'accepted') showToast('🎉 מותקן!');
+      });
+    } else {
+      showToast('💡 ב-Safari: לחץ "שתף" → "הוסף למסך הבית"');
+    }
+  }
+
+  // Register service worker
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    });
+  }
+
+  // ============================================
+  // 📱 QR Code Generator (no external library)
+  // ============================================
+  function showQR() {
+    const url = window.location.href;
+    document.getElementById('qrUrlText').textContent = url;
+    document.getElementById('qrModal').classList.add('show');
+    generateQR(url);
+  }
+
+  function generateQR(text) {
+    // Load QR library dynamically
+    const script = document.createElement('script');
+    script.src = 'https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';
+    script.onload = () => {
+      const container = document.getElementById('qrContainer');
+      container.innerHTML = '<canvas id="qrCanvas"></canvas>';
+      new QRCode(container, {
+        text: text,
+        width: 200,
+        height: 200,
+        colorDark: '#0d0a1a',
+        colorLight: '#ffffff',
+        correctLevel: QRCode.CorrectLevel.H
+      });
+    };
+    // If already loaded
+    if (window.QRCode) {
+      const container = document.getElementById('qrContainer');
+      container.innerHTML = '';
+      new QRCode(container, {
+        text: text,
+        width: 200,
+        height: 200,
+        colorDark: '#0d0a1a',
+        colorLight: '#ffffff',
+        correctLevel: QRCode.CorrectLevel.H
+      });
+      return;
+    }
+    document.head.appendChild(script);
+  }
+
+  function downloadQR() {
+    const canvas = document.querySelector('#qrContainer canvas');
+    const img = document.querySelector('#qrContainer img');
+    if (canvas) {
+      const a = document.createElement('a');
+      a.download = 'karaoke-qr.png';
+      a.href = canvas.toDataURL();
+      a.click();
+    } else if (img) {
+      const a = document.createElement('a');
+      a.download = 'karaoke-qr.png';
+      a.href = img.src;
+      a.click();
+    } else {
+      showToast('❗ לא ניתן להוריד כרגע');
+    }
+  }
+
+  // ============================================
+  // 🔐 ADMIN PASSWORD — שנה כאן את הסיסמה שלך
+  const ADMIN_PASSWORD = '1234';
+  // ============================================
+
+  let adminUnlocked = false;
+  let adminTabBtn = null;
+
+  function adminLogin(btn) {
+    if (adminUnlocked) {
+      switchTab('admin', btn);
+      return;
+    }
+    adminTabBtn = btn;
+    document.getElementById('adminPassInput').value = '';
+    document.getElementById('passError').textContent = '';
+    document.getElementById('passwordModal').classList.add('show');
+    setTimeout(() => document.getElementById('adminPassInput').focus(), 100);
+  }
+
+  function checkAdminPass() {
+    const input = document.getElementById('adminPassInput').value;
+    if (input === ADMIN_PASSWORD) {
+      adminUnlocked = true;
+      document.getElementById('passwordModal').classList.remove('show');
+      switchTab('admin', adminTabBtn);
+      showToast('✅ ברוך הבא גדעון!');
+    } else {
+      document.getElementById('passError').textContent = '❌ סיסמה שגויה, נסה שוב';
+      document.getElementById('adminPassInput').value = '';
+      document.getElementById('adminPassInput').focus();
+    }
+  }
+
+  function togglePassVis() {
+    const inp = document.getElementById('adminPassInput');
+    const btn = document.getElementById('eyeBtn');
+    if (inp.type === 'password') { inp.type = 'text'; btn.textContent = '🙈'; }
+    else { inp.type = 'password'; btn.textContent = '👁️'; }
+  }
+
+  // Search filter
+  let searchFilter = 'israeli';
+  const filterKeywords = {
+    israeli: 'קריוקי ישראלי karaoke',
+    mizrahi: 'קריוקי מזרחי karaoke mizrahi',
+    international: 'karaoke english'
+  };
+
+  function setFilter(type, btn) {
+    searchFilter = type;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  function openYouTubeSearch() {
+    const q = document.getElementById('searchQuery').value.trim();
+    if (!q) { showToast('❗ הזן שם שיר לחיפוש'); return false; }
+    const suffix = filterKeywords[searchFilter] || 'karaoke';
+    const url = `https://www.youtube.com/results?search_query=${encodeURIComponent(q + ' ' + suffix)}`;
+    window.open(url, '_blank');
+    return false;
+  }
+
+  // Enter on search field
+  document.addEventListener('DOMContentLoaded', () => {
+    const sq = document.getElementById('searchQuery');
+    if (sq) sq.addEventListener('keydown', e => { if (e.key === 'Enter') openYouTubeSearch(); });
+  });
+
+  // Stars
+  const starsEl = document.getElementById('stars');
+  for (let i = 0; i < 60; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() * 3 + 1;
+    s.style.cssText = `
+      width: ${size}px; height: ${size}px;
+      top: ${Math.random() * 100}%;
+      left: ${Math.random() * 100}%;
+      --d: ${Math.random() * 4 + 2}s;
+      animation-delay: ${Math.random() * 5}s;
+    `;
+    starsEl.appendChild(s);
+  }
+
+  // State
+  let songs = JSON.parse(localStorage.getItem('karaokeQueue') || '[]');
+  let doneCount = parseInt(localStorage.getItem('karaokeDone') || '0');
+  let eventName = localStorage.getItem('karaokeEventName') || 'קריוקי ערבי';
+  let eventSub = localStorage.getItem('karaokeEventSub') || 'ערב קריוקי מיוחד';
+
+  document.getElementById('eventName').textContent = eventName;
+  document.getElementById('eventSubtitle').textContent = eventSub;
+
+  function save() {
+    localStorage.setItem('karaokeQueue', JSON.stringify(songs));
+    localStorage.setItem('karaokeDone', doneCount);
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+  }
+
+  function switchTab(id, btn) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('panel-' + id).classList.add('active');
+    render();
+  }
+
+  function addSong() {
+    const title = document.getElementById('songTitle').value.trim();
+    const artist = document.getElementById('songArtist').value.trim();
+    const singer = document.getElementById('singerName').value.trim();
+    const link = document.getElementById('ytLink').value.trim();
+
+    if (!title) { showToast('❗ יש להזין שם שיר'); return; }
+    if (!singer) { showToast('❗ יש להזין את שמך'); return; }
+
+    const song = {
+      id: Date.now(),
+      title,
+      artist: artist || 'לא צוין',
+      singer,
+      link: link || '',
+      done: false,
+      time: new Date().toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' })
+    };
+
+    songs.push(song);
+    save();
+    render();
+    showToast('✅ השיר נוסף לתור!');
+
+    document.getElementById('songTitle').value = '';
+    document.getElementById('songArtist').value = '';
+    document.getElementById('singerName').value = '';
+    document.getElementById('ytLink').value = '';
+  }
+
+  function markDone(id) {
+    const s = songs.find(x => x.id === id);
+    if (s) { s.done = !s.done; doneCount = songs.filter(x => x.done).length; save(); render(); }
+  }
+
+  function deleteSong(id) {
+    songs = songs.filter(x => x.id !== id);
+    doneCount = songs.filter(x => x.done).length;
+    save();
+    render();
+    showToast('🗑️ הוסר מהרשימה');
+  }
+
+  function clearAll() {
+    if (!confirm('למחוק את כל הרשימה?')) return;
+    songs = [];
+    doneCount = 0;
+    save();
+    render();
+    showToast('🗑️ הרשימה נוקתה');
+  }
+
+  function songCard(song, index, showAdmin = false) {
+    const ytBtn = song.link
+      ? `<a class="btn-yt" href="${song.link}" target="_blank">▶ YouTube</a>`
+      : `<a class="btn-yt" href="https://www.youtube.com/results?search_query=${encodeURIComponent(song.title + ' ' + song.artist + ' karaoke arabic')}" target="_blank">🔍 Search</a>`;
+
+    const doneBtn = showAdmin
+      ? `<button class="btn-done" onclick="markDone(${song.id})">${song.done ? '↩️' : '✅'}</button>`
+      : '';
+
+    const delBtn = showAdmin
+      ? `<button class="btn-delete" onclick="deleteSong(${song.id})">✕</button>`
+      : '';
+
+    const badge = song.done ? '<span class="playing-badge">✓ בוצע</span>' : '';
+
+    return `
+      <div class="song-card ${song.done ? 'opacity:0.5' : ''}" id="card-${song.id}">
+        <div class="song-number">${index + 1}</div>
+        <div class="song-info">
+          <div class="song-title">${song.title} ${badge}</div>
+          <div class="song-singer">🎤 <span>${song.singer}</span> · ${song.artist} · ${song.time}</div>
+        </div>
+        <div class="card-actions">
+          ${ytBtn}
+          ${doneBtn}
+          ${delBtn}
+        </div>
+      </div>
+    `;
+  }
+
+  function render() {
+    const pending = songs.filter(s => !s.done);
+    const all = songs;
+
+    // Queue badge
+    document.getElementById('queueBadge').textContent = pending.length;
+    document.getElementById('queueBadge2').textContent = all.length;
+
+    // Queue preview (request tab)
+    const qp = document.getElementById('queuePreview');
+    if (pending.length === 0) {
+      qp.innerHTML = '<div class="empty"><div class="empty-icon">🎤</div><p>אין שירים בתור עדיין</p></div>';
+    } else {
+      qp.innerHTML = pending.map((s, i) => songCard(s, i)).join('');
+    }
+
+    // Full queue tab
+    const fq = document.getElementById('fullQueue');
+    if (all.length === 0) {
+      fq.innerHTML = '<div class="empty"><div class="empty-icon">📭</div><p>אין שירים ברשימה</p></div>';
+    } else {
+      fq.innerHTML = all.map((s, i) => songCard(s, i)).join('');
+    }
+
+    // Admin list
+    const al = document.getElementById('adminList');
+    if (all.length === 0) {
+      al.innerHTML = '<div class="empty"><div class="empty-icon">📭</div><p>אין שירים</p></div>';
+    } else {
+      al.innerHTML = all.map((s, i) => songCard(s, i, true)).join('');
+    }
+
+    // Stats
+    document.getElementById('statTotal').textContent = all.length;
+    document.getElementById('statDone').textContent = songs.filter(s => s.done).length;
+    document.getElementById('statPending').textContent = pending.length;
+  }
+
+  function openEditModal() {
+    document.getElementById('newEventName').value = eventName;
+    document.getElementById('newEventSubtitle').value = eventSub;
+    document.getElementById('editModal').classList.add('show');
+  }
+
+  function closeModal() {
+    document.getElementById('editModal').classList.remove('show');
+  }
+
+  function saveEventName() {
+    const n = document.getElementById('newEventName').value.trim();
+    const s = document.getElementById('newEventSubtitle').value.trim();
+    if (n) {
+      eventName = n;
+      eventSub = s || eventSub;
+      document.getElementById('eventName').textContent = eventName;
+      document.getElementById('eventSubtitle').textContent = eventSub;
+      localStorage.setItem('karaokeEventName', eventName);
+      localStorage.setItem('karaokeEventSub', eventSub);
+    }
+    closeModal();
+    showToast('✅ שם האירוע עודכן');
+  }
+
+  // Enter key support
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && document.getElementById('singerName') === document.activeElement) {
+      addSong();
+    }
+  });
+
+  render();
+</script>
+</body>
+</html>
